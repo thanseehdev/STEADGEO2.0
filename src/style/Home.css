@@ -1,185 +1,133 @@
-/* ================================
-   HOME SECTION
-================================ */
-.home {
+.hero {
   position: relative;
   height: 100vh;
+  min-height: 700px;
   width: 100%;
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  /* font-family: "Poppins", sans-serif; */
-  background: #f8fbff;
-  
-  
+  color: white;
 }
 
-/* ================================
-   CAROUSEL
-================================ */
-.carousel {
+.hero-carousel {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
 }
 
-.slide {
+.hero-slide {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background-size: cover;
   background-position: center;
   opacity: 0;
-  transition: opacity 1.2s ease-in-out, transform 5s ease;
-  transform: scale(1.08);
-  filter: brightness(1.05);
+  transition: opacity 1.5s ease-in-out;
 }
 
-.slide.active {
+.hero-slide.active {
   opacity: 1;
-  transform: scale(1);
 }
 
-/* ================================
-   LIGHT OVERLAY (Soft White Gradient)
-================================ */
-.home::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  /* background: linear-gradient(
-    to right,
-    rgba(137, 136, 136, 0.85),
-    rgba(255, 255, 255, 0.6)
-  ); */
-  z-index: 1;
+.hero-content {
+  z-index: 10;
+  padding-top: 80px;
 }
 
-/* ================================
-   CONTENT OVERLAY
-================================ */
-.home-overlay {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 8%;
-  max-width: 900px;
-  color: #1a1a1a;
+.hero-text-wrapper {
+  max-width: 700px;
 }
 
-/* ================================
-   FADE UP ANIMATION
-================================ */
-.fade-up {
-  animation: fadeUp 1.2s ease forwards;
+.hero-badge {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  background-color: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  color: #60a5fa;
+  border-radius: 100px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hero-title {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  color: white;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
 }
 
-/* ================================
-   TYPING HEADING
-================================ */
-.typing {
-  /* font-family: "Poppins", sans-serif; */
-  font-size: 56px;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-  line-height: 1.2;
-  color: #fdfdfe;
+.hero-title span {
+  display: block;
+  font-weight: 300;
+  opacity: 0.9;
 }
 
-/* Cursor */
-.cursor {
-  margin-left: 5px;
-  animation: blink 1s infinite;
-  color: #0072ff;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* ================================
-   SUB TEXT
-================================ */
-.home-overlay p {
-  font-size: 18px;
-  color: #f9f9fa;
-  margin-bottom: 35px;
+.hero-description {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 2.5rem;
+  max-width: 600px;
   line-height: 1.6;
 }
 
-/* ================================
-   BUTTON
-================================ */
-.home-overlay button {
-  width: fit-content;
-  padding: 14px 34px;
-  background: linear-gradient(90deg, #00c6ff, #0072ff);
-  color: #ffffff;
-  border: none;
-  border-radius: 40px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.4s ease;
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
 }
 
-.home-overlay button:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 35px rgba(0, 114, 255, 0.3);
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
 }
 
-/* ================================
-   TABLET
-================================ */
-@media (max-width: 1024px) {
-  .typing {
-    font-size: 44px;
-  }
-
-  .home-overlay p {
-    font-size: 16px;
-  }
+.mouse {
+  width: 26px;
+  height: 42px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  position: relative;
 }
 
-/* ================================
-   MOBILE
-================================ */
+.wheel {
+  width: 4px;
+  height: 8px;
+  background-color: white;
+  border-radius: 2px;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scroll-wheel 1.5s infinite;
+}
+
+@keyframes scroll-wheel {
+  0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(15px); opacity: 0; }
+}
+
 @media (max-width: 768px) {
-  .home {
-    height: 90vh;
-  }
-
-  .home-overlay {
-    padding: 0 6%;
+  .hero-content {
     text-align: center;
-    align-items: center;
+    padding-top: 100px;
   }
-
-  .typing {
-    font-size: 30px;
+  
+  .hero-text-wrapper {
+    margin: 0 auto;
   }
-
-  .home-overlay p {
-    font-size: 14px;
-  }
-}
-
-/* ================================
-   SMALL MOBILE
-================================ */
-@media (max-width: 480px) {
-  .typing {
-    font-size: 24px;
+  
+  .hero-actions {
+    justify-content: center;
   }
 }

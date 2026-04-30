@@ -65,7 +65,7 @@
 //   );
 // }
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import "../style/DepartmentPage.css";
 
 import welding from "../assets/welding.png";
@@ -75,64 +75,67 @@ import paint from "../assets/paint.png";
 
 const departments = [
   {
-    title: "Manufacturing Department",
-    description:
-      "High-precision manufacturing facility equipped with modern machinery and skilled professionals.",
+    title: "Manufacturing",
+    description: "High-precision manufacturing facility equipped with modern CNC machinery and skilled engineering professionals.",
     image: manufacturing,
   },
   {
-    title: "Spare Parts Department",
-    description:
-      "Complete range of genuine and OEM spare parts ensuring reliability and fast delivery.",
+    title: "Spare Parts",
+    description: "Extensive inventory of genuine OEM parts for major machinery brands ensuring minimal downtime.",
     image: paint,
   },
   {
     title: "Welding & Fabrication",
-    description:
-      "Expert welding and metal fabrication services for heavy machinery and structural works.",
+    description: "Specialized welding and custom metal fabrication services for heavy-duty structural and mechanical components.",
     image: welding,
   },
   {
-    title: "Tyre Work Department",
-    description:
-      "Professional tyre repair, replacement and alignment services for heavy equipment.",
+    title: "Tyre Work",
+    description: "Professional tyre maintenance, alignment, and specialized repairs for heavy vehicles and industrial equipment.",
     image: tyre,
   },
 ];
 
 export default function DepartmentPage() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % departments.length);
-    }, 4500);
-
-    return () => clearInterval(interval);
-  }, []);
+  const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <div className="dept-wrapper" id="departments">
-      <div
-        className="dept-slider"
-        style={{
-          transform: `translateY(-${activeIndex * 100}vh)`,
-          height: `${departments.length * 100}vh`,
-        }}
-      >
-        {departments.map((dept, index) => (
-          <section
-            key={index}
-            className="dept-slide"
-            style={{ backgroundImage: `url(${dept.image})` }}
-          >
-            <div className="dept-overlay">
-              <h1>{dept.title}</h1>
-              <p>{dept.description}</p>
+    <section className="departments section-padding" id="departments">
+      <div className="container">
+        <div className="section-header">
+          <span className="section-badge">Our Departments</span>
+          <h2 className="section-title">Specialized Operational Divisions</h2>
+          <p className="section-desc">
+            STEADGEO operates through dedicated departments, each focused on delivering excellence in their respective fields of engineering.
+          </p>
+        </div>
+
+        <div className="dept-explorer">
+          <div className="dept-nav">
+            {departments.map((dept, index) => (
+              <button
+                key={index}
+                className={`dept-nav-btn ${activeTab === index ? "active" : ""}`}
+                onClick={() => setActiveTab(index)}
+              >
+                <span className="dept-nav-number">0{index + 1}</span>
+                <span className="dept-nav-title">{dept.title}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="dept-display">
+            <div className="dept-image-box">
+              <img src={departments[activeTab].image} alt={departments[activeTab].title} />
+              <div className="dept-info-overlay">
+                <h3>{departments[activeTab].title}</h3>
+                <p>{departments[activeTab].description}</p>
+                <a href="#contact" className="btn btn-primary">Inquire About This Department</a>
+              </div>
             </div>
-          </section>
-        ))}
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

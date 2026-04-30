@@ -35,48 +35,35 @@ import logo from "../assets/logo1.png";
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollUp, setScrollUp] = useState(true);
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
-
     const handleScroll = () => {
-      const currentScroll = window.scrollY;
-
-      // Detect scroll direction
-      if (currentScroll > lastScrollY) {
-        setScrollUp(false); // scrolling down
-      } else {
-        setScrollUp(true); // scrolling up
-      }
-
-      // Add glass effect after 80px
-      if (currentScroll > 80) {
+      if (window.scrollY > 20) {
         setScrolled(true);
       } else {
         setScrolled(false);
       }
-
-      lastScrollY = currentScroll;
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const navLinks = [
+    { name: "Home", href: "#home" },
+    { name: "About", href: "#about" },
+    { name: "Services", href: "#services" },
+    { name: "Departments", href: "#departments" },
+    { name: "Spares", href: "#spares" },
+  ];
+
   return (
-    <nav
-      className={`navbar 
-      ${scrolled ? "navbar-glass" : ""} 
-      ${scrollUp ? "expand" : "shrink"}`}
-    >
-      <div className="navbar-container">
-        {/* Logo */}
+    <nav className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
+      <div className="navbar-container container">
         <div className="logo">
           <img src={logo} alt="Steadgeo Logo" />
         </div>
 
-        {/* Hamburger */}
         <div
           className={`hamburger ${menuOpen ? "active" : ""}`}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -86,14 +73,19 @@ const Navbar = () => {
           <span></span>
         </div>
 
-        {/* Menu */}
         <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <li><a href="#home" onClick={() => setMenuOpen(false)}>Home</a></li>
-          <li><a href="#about" onClick={() => setMenuOpen(false)}>About</a></li>
-          <li><a href="#services" onClick={() => setMenuOpen(false)}>Services</a></li>
-          <li><a href="#departments" onClick={() => setMenuOpen(false)}>Departments</a></li>
-          <li><a href="#spares" onClick={() => setMenuOpen(false)}>Spares</a></li>
-          <li><a href="#contact" className="contact-btn" onClick={() => setMenuOpen(false)}>Contact</a></li>
+          {navLinks.map((link) => (
+            <li key={link.name}>
+              <a href={link.href} onClick={() => setMenuOpen(false)}>
+                {link.name}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="#contact" className="contact-btn" onClick={() => setMenuOpen(false)}>
+              Contact Us
+            </a>
+          </li>
         </ul>
       </div>
     </nav>
@@ -101,4 +93,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

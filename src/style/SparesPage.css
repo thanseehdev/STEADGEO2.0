@@ -1,154 +1,100 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
-
-.spares-container {
-  min-height: 100vh;
-  padding: 60px 20px;
-  background: linear-gradient(135deg, #5887e6, #03205b);
-  text-align: center;
-  cursor: none; /* Hide default cursor */
-  position: relative;
+.spares {
+  background-color: var(--bg-alt);
 }
 
-/* =========================
-   HEADER
-========================= */
-.spares-header h1 {
-  /* font-family: "Poppins", sans-serif; */
-  font-size: 42px;
-  font-weight: 700;
-  color: #f7f5f5;
-}
-
-.spares-header p {
-  font-size: 16px;
-  color: #cfcfcf;
-  margin-top: 8px;
-}
-
-/* =========================
-   LOGO GRID
-========================= */
-.spares-grid {
-  margin-top: 70px;
+.brands-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 60px;
-  max-width: 1000px;
-  margin-left: auto;
-  margin-right: auto;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 2rem;
+  margin-bottom: var(--space-lg);
+}
+
+.brand-card {
+  background-color: white;
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
 }
 
-/* Logo Item */
-.logo-item {
-  transition: transform 0.4s ease;
+.brand-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
 }
 
-.logo-item img {
-  width: 140px;
-  height: 100px;
+.brand-logo-wrapper {
+  height: 60px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.brand-logo-wrapper img {
+  max-height: 100%;
+  max-width: 100%;
   object-fit: contain;
-  transition: transform 0.4s ease;
+  transition: var(--transition);
 }
 
-/* Only Zoom Effect */
-.logo-item:hover img {
-  transform: scale(1.15);
+.brand-card:hover .brand-logo-wrapper img {
+  transform: scale(1.05);
 }
 
-/* =========================
-   CONTACT SECTION
-========================= */
-.spares-contact {
-  margin: 90px auto 0;
-  max-width: 480px;
-  padding: 35px 30px;
-  text-align: center;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  animation: fadeUp 1.2s ease forwards;
+.brand-name {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 1.125rem;
 }
 
-.spares-contact h2 {
-  font-size: 26px;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 10px;
+.spares-cta-box {
+  background-color: var(--primary);
+  color: white;
+  padding: 3rem;
+  border-radius: var(--radius-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  box-shadow: var(--shadow-lg);
 }
 
-.spares-contact p {
-  color: #ddd;
-  margin-bottom: 22px;
+.spares-cta-content h3 {
+  color: white;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
 }
 
-/* Call Button */
-.contact-call {
-  display: inline-block;
-  padding: 14px 28px;
-  border-radius: 50px;
-  background: linear-gradient(135deg, #ffcc00, #ffb300);
-  color: #111;
-  font-size: 18px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.spares-cta-content p {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0;
 }
 
-.contact-call:hover {
-  transform: scale(1.08);
-  box-shadow: 0 10px 25px rgba(255, 204, 0, 0.4);
-}
-
-/* =========================
-   CUSTOM CURSOR
-========================= */
-.custom-cursor {
-  width: 18px;
-  height: 18px;
-  border: 2px solid #ffcc00;
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  transition: transform 0.15s ease;
-  z-index: 9999;
-}
-
-/* =========================
-   ENTRY ANIMATION
-========================= */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (max-width: 992px) {
+  .spares-cta-box {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
   }
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
-@media (max-width: 768px) {
-  .spares-header h1 {
-    font-size: 30px;
+@media (max-width: 480px) {
+  .brands-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
   }
-
-  .spares-grid {
-    gap: 40px;
+  
+  .brand-card {
+    padding: 1rem;
   }
-
-  .logo-item img {
-    width: 110px;
-    height: 80px;
-  }
-
-  .spares-contact {
-    margin-top: 60px;
-    padding: 25px 20px;
+  
+  .brand-logo-wrapper {
+    height: 40px;
   }
 }

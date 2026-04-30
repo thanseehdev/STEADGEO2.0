@@ -1,169 +1,118 @@
-.services-page {
-  background: #f5f7fa;
-  color: #222;
-  padding: 30px 5%;
-  overflow: hidden;
+.services {
+  background-color: var(--bg-main);
 }
 
-.services-heading {
+.section-header {
   text-align: center;
-  font-size: 42px;
-  margin-bottom: 60px;
-  letter-spacing: 2px;
-  color: #0a2a43;
+  max-width: 800px;
+  margin: 0 auto 4rem;
 }
 
-.highlight {
-  font-weight: 600;
-  color: #0072ff;
-  margin-bottom: 25px;
-  font-size: 15px;
+.section-desc {
+  font-size: 1.125rem;
+  color: var(--text-muted);
 }
 
-/* Wrapper */
-
-.carousel-wrapper {
-  height: 500px;
-  position: relative;
-  max-width: 1100px;
-  margin: auto;
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2.5rem;
 }
-
-/* Manual vertical scroll container */
-
-.vertical-carousel {
-  display: flex;
-  flex-direction: column;
-  gap: 50px;
-  height: 100%;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-  padding-right: 10px;
-}
-
-/* Hide scrollbar */
-
-.vertical-carousel::-webkit-scrollbar {
-  display: none;
-}
-
-/* Service Card */
 
 .service-card {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  background: #ffffff;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-  min-height: 220px;
-}
-
-/* Image */
-
-.service-image {
-  width: 280px;
-  height: 180px;
-  flex-shrink: 0;
+  background-color: var(--bg-main);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
 }
 
-.service-image img {
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+
+.service-img {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.service-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: var(--transition);
 }
 
-/* Content */
-
-.service-content {
-  flex: 1;
+.service-card:hover .service-img img {
+  transform: scale(1.1);
 }
 
-.service-content h2 {
-  font-size: 24px;
-  margin-bottom: 15px;
-  color: #111;
-}
-
-.service-content p {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #555;
-}
-
-/* Scroll Buttons */
-
-.scroll-btn {
+.service-icon-box {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #0a2a43;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: var(--accent);
   color: white;
-  border: none;
-  padding: 10px 14px;
-  font-size: 20px;
-  cursor: pointer;
-  border-radius: 50%;
-  z-index: 10;
-  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
 }
 
-.scroll-btn:hover {
-  background: #0072ff;
+.service-info {
+  padding: 2rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
 }
 
-.scroll-btn.up {
-  top: -20px;
+.service-category {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+  display: block;
 }
 
-.scroll-btn.down {
-  bottom: -20px;
+.service-name {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
 }
 
-/* Tablet */
-
-@media (max-width: 900px) {
-
-  .carousel-wrapper {
-    height: 600px;
-  }
-
-  .service-card {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .service-image {
-    width: 100%;
-    height: 200px;
-  }
-
-  .services-heading {
-    font-size: 32px;
-  }
+.service-text {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
 }
 
-/* Mobile */
+.service-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 0.9rem;
+}
 
-@media (max-width: 500px) {
+.service-cta:hover {
+  color: var(--accent);
+}
 
-  .services-heading {
-    font-size: 26px;
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
   }
-
-  .service-card {
-    padding: 20px;
-  }
-
-  .service-content h2 {
-    font-size: 20px;
-  }
-
-  .service-content p {
-    font-size: 14px;
-  }
-
 }

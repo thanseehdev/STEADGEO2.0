@@ -50,88 +50,126 @@
 // export default Contact;
 
 
+
+
 import React, { useState } from "react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import "../style/Contact.css";
-import contactBg from "../assets/manufature.png";
 
 const Contact = () => {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [message, setMessage] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    message: ""
+  });
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    const subject = `New Contact Message from ${name}`;
-    const body = `
-Name: ${name}
-Phone: ${phone}
-
-Message:
-${message}
-    `;
-
-    window.location.href = `mailto:info@steadgeo.com?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+    const subject = `New Inquiry from ${formData.name}`;
+    const body = `Name: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`;
+    window.location.href = `mailto:info@steadgeo.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
-    <section className="contact-section" id="contact">
-      <div className="contact-wrapper">
-
-        {/* LEFT IMAGE */}
-        <div className="contact-image">
-          <img src={contactBg} alt="Engineering" />
-        </div>
-
-        {/* RIGHT FORM */}
-        <div className="contact-form-container">
-          <h2>Contact Us</h2>
-          <p>
-            Reach out to <strong>STEADGEO Engineering & Projects</strong> for
-            professional engineering solutions and project support.
+    <section className="contact section-padding" id="contact">
+      <div className="container contact-grid">
+        <div className="contact-info">
+          <span className="section-badge">Contact Us</span>
+          <h2 className="section-title">Get in Touch with Our Experts</h2>
+          <p className="contact-desc">
+            Have a project in mind or need technical assistance? Reach out to us, and our team will get back to you shortly.
           </p>
 
-          <form onSubmit={handleSubmit} className="contact-form">
-
-            <div className="input-group">
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-              <label>Name</label>
+          <div className="contact-details">
+            <div className="contact-item">
+              <div className="contact-icon-box">
+                <Phone size={20} />
+              </div>
+              <div className="contact-text">
+                <h3>Call Us</h3>
+                <p>+91 99999 99999</p>
+              </div>
             </div>
-
-            <div className="input-group">
-              <input
-                type="tel"
-                required
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
-              <label>Phone</label>
+            <div className="contact-item">
+              <div className="contact-icon-box">
+                <Mail size={20} />
+              </div>
+              <div className="contact-text">
+                <h3>Email Us</h3>
+                <p>info@steadgeo.com</p>
+              </div>
             </div>
-
-            <div className="input-group">
-              <textarea
-                required
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-              ></textarea>
-              <label>Message</label>
+            <div className="contact-item">
+              <div className="contact-icon-box">
+                <MapPin size={20} />
+              </div>
+              <div className="contact-text">
+                <h3>Visit Us</h3>
+                <p>Industrial Area, Phase II, Bengaluru, India</p>
+              </div>
             </div>
-
-            <button type="submit">Send Message</button>
-
-          </form>
+          </div>
         </div>
 
+        <div className="contact-form-wrapper">
+          <form onSubmit={handleSubmit} className="modern-form">
+            <div className="form-group">
+              <label>Full Name</label>
+              <input
+                type="text"
+                name="name"
+                placeholder="John Doe"
+                required
+                value={formData.name}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Phone Number</label>
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="+91 00000 00000"
+                  required
+                  value={formData.phone}
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="form-group">
+                <label>Email Address</label>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="john@example.com"
+                  required
+                  value={formData.email}
+                  onChange={handleChange}
+                />
+              </div>
+            </div>
+            <div className="form-group">
+              <label>Your Message</label>
+              <textarea
+                name="message"
+                placeholder="How can we help you?"
+                required
+                rows="5"
+                value={formData.message}
+                onChange={handleChange}
+              ></textarea>
+            </div>
+            <button type="submit" className="btn btn-primary w-full">Send Message</button>
+          </form>
+        </div>
       </div>
     </section>
   );
 };
 
-export default Contact;
+export default Contact;
