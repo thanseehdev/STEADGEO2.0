@@ -147,3 +147,20 @@
     transform: translateY(-8px) rotate(-45deg);
   }
 }
+/* ===== MOBILE NAVBAR FULL WIDTH FIX ===== */
+@media (max-width: 768px) {
+
+  /* reduce container side padding */
+  .navbar .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* make dropdown truly edge-to-edge */
+  .nav-links {
+    left: 0;
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

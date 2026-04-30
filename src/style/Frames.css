@@ -82,3 +82,144 @@
     grid-template-columns: 1fr;
   }
 }
+/* ===== MOBILE FIX (no side gaps) ===== */
+@media (max-width: 768px) {
+
+  /* remove extra side padding coming from global styles */
+  .frames.section-padding {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .frames .container {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  /* tighter grid so cards feel full-width */
+  .frames-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .frame-card {
+    border-radius: 10px;
+  }
+
+  /* reduce overlay padding so it doesn't look cramped */
+  .frame-overlay {
+    padding: 0.9rem;
+  }
+
+  .frame-overlay h3 {
+    font-size: 0.9rem;
+  }
+}
+
+/* extra small phones */
+@media (max-width: 480px) {
+  .frames-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== FADE IN GRID ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-header {
+  animation: fadeUp 0.7s ease forwards;
+}
+
+/* ===== STAGGERED IMAGE LOAD ===== */
+.frame-card {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* stagger effect */
+.frame-card:nth-child(1) { animation-delay: 0.1s; }
+.frame-card:nth-child(2) { animation-delay: 0.2s; }
+.frame-card:nth-child(3) { animation-delay: 0.3s; }
+.frame-card:nth-child(4) { animation-delay: 0.4s; }
+.frame-card:nth-child(5) { animation-delay: 0.5s; }
+.frame-card:nth-child(6) { animation-delay: 0.6s; }
+.frame-card:nth-child(7) { animation-delay: 0.7s; }
+.frame-card:nth-child(8) { animation-delay: 0.8s; }
+
+/* ===== HOVER ZOOM + DEPTH ===== */
+.frame-card {
+  perspective: 1000px;
+}
+
+.frame-image-wrapper img {
+  transition: transform 0.6s ease;
+}
+
+.frame-card:hover img {
+  transform: scale(1.12) rotate(1deg);
+}
+
+/* ===== OVERLAY SLIDE UP ===== */
+.frame-overlay {
+  transform: translateY(100%);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.frame-card:hover .frame-overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ===== TITLE ANIMATION ===== */
+.frame-overlay h3 {
+  transform: translateY(20px);
+  transition: 0.4s ease;
+}
+
+.frame-card:hover .frame-overlay h3 {
+  transform: translateY(0);
+}
+
+/* ===== LIGHT SWEEP EFFECT ===== */
+.frame-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
+  opacity: 0;
+  transition: 0.5s;
+}
+
+.frame-card:hover::before {
+  opacity: 1;
+}
+
+/* ===== BUTTON ANIMATION ===== */
+.btn-outline {
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== LOAD MORE FADE ===== */
+.see-more-container {
+  animation: fadeUp 0.8s ease;
+}
+
+/* ===== SECTION ENTRY ===== */
+.frames {
+  animation: fadeUp 0.5s ease;
+}

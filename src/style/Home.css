@@ -131,3 +131,154 @@
     justify-content: center;
   }
 }
+/* ===== MOBILE FIX (FULL WIDTH HERO) ===== */
+@media (max-width: 768px) {
+
+  /* remove container side padding ONLY for hero */
+  .hero .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* center + tighten layout */
+  .hero-content {
+    padding-top: 100px;
+    text-align: center;
+  }
+
+  .hero-text-wrapper {
+    margin: 0 auto;
+  }
+
+  /* better readable text */
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  /* buttons layout */
+  .hero-actions {
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+/* ===== TEXT ENTRY ANIMATION ===== */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* stagger text */
+.hero-badge {
+  animation: fadeSlideUp 0.6s ease forwards;
+}
+
+.hero-title {
+  opacity: 0;
+  animation: fadeSlideUp 0.8s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.hero-description {
+  opacity: 0;
+  animation: fadeSlideUp 1s ease forwards;
+  animation-delay: 0.4s;
+}
+
+.hero-actions {
+  opacity: 0;
+  animation: fadeSlideUp 1.2s ease forwards;
+  animation-delay: 0.6s;
+}
+
+/* ===== SLIDE ZOOM EFFECT ===== */
+.hero-slide {
+  transform: scale(1.08);
+  transition: opacity 1.5s ease-in-out, transform 6s ease;
+}
+
+.hero-slide.active {
+  transform: scale(1);
+}
+
+/* ===== OVERLAY SMOOTH DARKEN ===== */
+.hero-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  transition: 1s ease;
+}
+
+/* ===== BUTTON HOVER ===== */
+.hero .btn {
+  transition: all 0.3s ease;
+}
+
+.hero .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* ===== BUTTON RIPPLE ===== */
+.hero .btn::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.hero .btn:hover::after {
+  width: 250px;
+  height: 250px;
+}
+
+/* ===== TITLE GLOW EFFECT ===== */
+.hero-title span {
+  transition: 0.4s ease;
+}
+
+.hero-title span:hover {
+  text-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+/* ===== FLOATING BADGE ===== */
+@keyframes floatBadge {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.hero-badge {
+  animation: floatBadge 3s ease-in-out infinite, fadeSlideUp 0.6s ease forwards;
+}
+
+/* ===== SCROLL INDICATOR ENHANCED ===== */
+.mouse {
+  animation: fadeSlideUp 1.5s ease;
+}
+
+.wheel {
+  animation: scroll-wheel 1.5s infinite, glowWheel 1.5s infinite;
+}
+
+@keyframes glowWheel {
+  0% { box-shadow: 0 0 0 rgba(255,255,255,0.6); }
+  50% { box-shadow: 0 0 10px rgba(255,255,255,0.8); }
+  100% { box-shadow: 0 0 0 rgba(255,255,255,0.6); }
+}

@@ -98,3 +98,164 @@
     height: 40px;
   }
 }
+/* ===== MOBILE FIX (REMOVE SIDE GAPS) ===== */
+@media (max-width: 768px) {
+
+  /* remove left/right padding from section */
+  .spares.section-padding {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* reduce container padding */
+  .spares .container {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  /* better grid fit */
+  .brands-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+
+  .brand-card {
+    padding: 1.2rem;
+  }
+
+  .brand-logo-wrapper {
+    height: 45px;
+    margin-bottom: 0.8rem;
+  }
+
+  .brand-name {
+    font-size: 0.9rem;
+  }
+
+  /* CTA box full width feel */
+  .spares-cta-box {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .spares-cta-content h3 {
+    font-size: 1.2rem;
+  }
+
+  .spares-cta-content p {
+    font-size: 0.9rem;
+  }
+}
+/* ===== ENTRY ANIMATION ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-header {
+  animation: fadeUp 0.7s ease forwards;
+}
+
+/* ===== STAGGERED CARD ANIMATION ===== */
+.brand-card {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* Delay each card (stagger effect) */
+.brand-card:nth-child(1) { animation-delay: 0.1s; }
+.brand-card:nth-child(2) { animation-delay: 0.2s; }
+.brand-card:nth-child(3) { animation-delay: 0.3s; }
+.brand-card:nth-child(4) { animation-delay: 0.4s; }
+.brand-card:nth-child(5) { animation-delay: 0.5s; }
+
+/* ===== HOVER LIFT + GLOW ===== */
+.brand-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(37,99,235,0.15), transparent);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.brand-card:hover::before {
+  opacity: 1;
+}
+
+/* ===== LOGO FLOAT EFFECT ===== */
+.brand-logo-wrapper img {
+  transition: transform 0.4s ease;
+}
+
+.brand-card:hover .brand-logo-wrapper img {
+  transform: translateY(-4px) scale(1.08);
+}
+
+/* ===== BRAND NAME ANIMATION ===== */
+.brand-name {
+  transition: 0.3s ease;
+}
+
+.brand-card:hover .brand-name {
+  letter-spacing: 1px;
+}
+
+/* ===== CTA BOX ANIMATION ===== */
+.spares-cta-box {
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.6s;
+  opacity: 0;
+}
+
+/* ===== BUTTON PULSE ===== */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgba(255,255,255,0.4);
+  animation: pulseRing 1.8s infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ===== CTA HOVER ===== */
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* ===== SCROLL SMOOTH ENTRY ===== */
+.spares {
+  animation: fadeUp 0.5s ease;
+}

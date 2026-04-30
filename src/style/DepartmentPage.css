@@ -2,6 +2,7 @@
   background-color: var(--bg-main);
 }
 
+/* ===== DESKTOP DEFAULT (UNCHANGED) ===== */
 .dept-explorer {
   display: grid;
   grid-template-columns: 350px 1fr;
@@ -40,7 +41,6 @@
 }
 
 .dept-nav-number {
-  font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--accent);
@@ -54,7 +54,6 @@
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--primary);
-  transition: var(--transition);
 }
 
 .dept-nav-btn.active .dept-nav-title {
@@ -69,11 +68,6 @@
   box-shadow: var(--shadow-lg);
 }
 
-.dept-image-box {
-  width: 100%;
-  height: 100%;
-}
-
 .dept-image-box img {
   width: 100%;
   height: 100%;
@@ -83,7 +77,6 @@
 .dept-info-overlay {
   position: absolute;
   bottom: 0;
-  left: 0;
   width: 100%;
   padding: 3rem;
   background: linear-gradient(transparent, rgba(15, 23, 42, 0.95));
@@ -91,49 +84,197 @@
 }
 
 .dept-info-overlay h3 {
-  color: white;
   font-size: 2rem;
   margin-bottom: 1rem;
 }
 
 .dept-info-overlay p {
-  color: rgba(255, 255, 255, 0.8);
   font-size: 1.125rem;
   margin-bottom: 2rem;
   max-width: 600px;
 }
 
-@media (max-width: 992px) {
+/* ===== MOBILE FIX (🔥 MAIN PART) ===== */
+@media (max-width: 768px) {
+
+  /* REMOVE SIDE GAP */
+  .departments.section-padding {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .departments .container {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  /* STACK LAYOUT */
   .dept-explorer {
     grid-template-columns: 1fr;
   }
-  
+
+  /* HORIZONTAL NAV */
   .dept-nav {
     flex-direction: row;
     overflow-x: auto;
-    padding-bottom: 1rem;
+    gap: 0.6rem;
   }
-  
+
+  .dept-nav::-webkit-scrollbar {
+    display: none;
+  }
+
   .dept-nav-btn {
     flex-shrink: 0;
-    padding: 1rem;
+    padding: 0.8rem 1rem;
+    gap: 0.6rem;
   }
-  
+
+  /* IMAGE SIZE */
   .dept-display {
-    height: 500px;
+    height: 420px;
+  }
+
+  /* TEXT SCALE */
+  .dept-info-overlay {
+    padding: 1.5rem;
+  }
+
+  .dept-info-overlay h3 {
+    font-size: 1.4rem;
+  }
+
+  .dept-info-overlay p {
+    font-size: 0.95rem;
+  }
+}
+/* ===== FADE IN ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@media (max-width: 768px) {
-  .dept-info-overlay {
-    padding: 2rem;
+/* Section header */
+.section-header {
+  animation: fadeUp 0.7s ease forwards;
+}
+
+/* ===== NAV BUTTON ANIMATION ===== */
+.dept-nav-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle slide on hover */
+.dept-nav-btn:hover {
+  transform: translateX(6px);
+}
+
+/* active glow effect */
+.dept-nav-btn.active {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* animated highlight line */
+.dept-nav-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.dept-nav-btn:hover::after {
+  width: 100%;
+}
+
+.dept-nav-btn.active::after {
+  width: 100%;
+  background: #60a5fa;
+}
+
+/* ===== IMAGE SWITCH ANIMATION ===== */
+.dept-image-box img {
+  animation: imageFade 0.5s ease;
+}
+
+@keyframes imageFade {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
   }
-  
-  .dept-info-overlay h3 {
-    font-size: 1.5rem;
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
-  
-  .dept-info-overlay p {
-    font-size: 1rem;
+}
+
+/* ===== OVERLAY SLIDE ===== */
+.dept-info-overlay {
+  transform: translateY(30px);
+  opacity: 0;
+  animation: overlayUp 0.6s ease forwards;
+  animation-delay: 0.2s;
+}
+
+@keyframes overlayUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
+}
+
+/* ===== BUTTON ANIMATION ===== */
+.btn-primary {
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* ===== IMAGE HOVER PARALLAX ===== */
+.dept-display {
+  overflow: hidden;
+}
+
+.dept-image-box img {
+  transition: transform 0.6s ease;
+}
+
+.dept-display:hover img {
+  transform: scale(1.08);
+}
+
+/* ===== NUMBER POP EFFECT ===== */
+.dept-nav-number {
+  transition: 0.3s ease;
+}
+
+.dept-nav-btn:hover .dept-nav-number {
+  transform: scale(1.2);
+}
+
+/* ===== TITLE SHIFT ===== */
+.dept-nav-title {
+  transition: 0.3s ease;
+}
+
+.dept-nav-btn:hover .dept-nav-title {
+  letter-spacing: 0.5px;
+}
+
+/* ===== SECTION LOAD ===== */
+.departments {
+  animation: fadeUp 0.5s ease;
 }

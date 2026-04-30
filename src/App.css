@@ -27,4 +27,12 @@
   .section-padding {
     padding: var(--space-lg) var(--space-md);
   }
+}/* GLOBAL FIX */
+*:not(input):not(textarea) {
+  caret-color: transparent;
+}
+
+/* INPUT FIX */
+input, textarea {
+  caret-color: auto;
 }

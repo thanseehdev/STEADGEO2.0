@@ -1,69 +1,3 @@
-// import React, { useEffect, useState } from "react";
-// import "../style/DepartmentPage.css";
-// import welding from "../assets/welding.png";
-// import manufacturing from "../assets/manufature.png";
-// import  tyre from "../assets/tyrework.png";
-// import paint from "../assets/paint.png";
-
-// const departments = [
-//   {
-//     title: "Manufacturing Department",
-//     description:
-//       "Advanced manufacturing facility with precision machinery and skilled workforce ensuring top-quality production.",
-//     image:
-//       manufacturing,
-//   },
-//   {
-//     title: "Spare Parts Department",
-//     description:
-//       "Well-stocked spare parts division ensuring fast availability and reliable support for all vehicle needs.",
-//     image: paint,
-      
-//   },
-//   {
-//     title: "Welding & Fabrication",
-//     description:
-//       "High-precision welding and fabrication unit delivering durable and custom metal solutions.",
-//     image:
-//       welding,
-//   },
-
-//    {
-//     title: "Tyre Work Department",
-//     description:
-//       "High-precision tyre work and tyre unit delivering durable and custom metal solutions.",
-//     image:
-//       tyre,
-//   },
-// ];
-
-// export default function DepartmentPage() {
-//   const [index, setIndex] = useState(0);
-
-//   useEffect(() => {
-//     const interval = setInterval(() => {
-//       setIndex((prev) => (prev + 1) % departments.length);
-//     }, 4000); // auto slide every 4s
-
-//     return () => clearInterval(interval);
-//   }, []);
-
-//   const department = departments[index];
-
-//   return (
-//     <div className="department-page">
-//       <div
-//         className="carousel"
-//         style={{ backgroundImage: `url(${department.image})` }}
-//       >
-//         <div className="overlay">
-//           <h1>{department.title}</h1>
-//           <p>{department.description}</p>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
 
 import React, { useState } from "react";
 import "../style/DepartmentPage.css";
@@ -126,11 +60,16 @@ export default function DepartmentPage() {
 
           <div className="dept-display">
             <div className="dept-image-box">
-              <img src={departments[activeTab].image} alt={departments[activeTab].title} />
+              <img
+                src={departments[activeTab].image}
+                alt={departments[activeTab].title}
+              />
               <div className="dept-info-overlay">
                 <h3>{departments[activeTab].title}</h3>
                 <p>{departments[activeTab].description}</p>
-                <a href="#contact" className="btn btn-primary">Inquire About This Department</a>
+                <a href="#contact" className="btn btn-primary">
+                  Inquire About This Department
+                </a>
               </div>
             </div>
           </div>
